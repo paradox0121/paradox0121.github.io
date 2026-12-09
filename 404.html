@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found · Flipadoodle</title>
+<meta name="description" content="This page got knocked out.">
+<meta name="theme-color" content="#fbfcf9">
+<meta property="og:title" content="Page not found · Flipadoodle">
+<meta property="og:description" content="This page got knocked out.">
+<meta property="og:image" content="https://paradox0121.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+
+<header class="top">
+  <a class="brand" href="/"><img src="/img/icon-256.png" alt="" width="40" height="40"><span class="wordmark" aria-label="Flipadoodle"><span>Flip</span><span>a</span><span>doodle</span></span></a>
+  <nav aria-label="Site"><a href="/support.html">Help</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+</header>
+
+<main id="main" class="lost">
+  <h1>This page got knocked out</h1>
+  <p class="lede">There's nothing at this address. It may have moved, or the link has a typo.</p>
+  <div class="cta">
+    <a class="btn primary" href="/">Go to Flipadoodle</a>
+    <a class="btn" href="/support.html">Get help</a>
+  </div>
+  <p style="margin-top:28px">Looking for another game? Try <a href="/footlin/">Footlin</a> or <a href="/Shiki/">Shiki</a>.</p>
+</main>
+
+<footer class="foot">
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/support.html">Help</a><a href="/privacy-policy.html">Privacy policy</a><a href="/terms.html">Terms of use</a><a href="mailto:sachinmukherjee05@gmail.com?subject=Flipadoodle">Contact</a></nav>
+  <p>&copy; 2026 Sachin Mukherjee</p>
+  <p class="more-games">Also by Sachin: <a href="https://paradox0121.github.io/footlin/">Footlin</a> and <a href="https://paradox0121.github.io/Shiki/">Shiki</a></p>
+</footer>
+</div>
+<script>
+/* Web addresses here are case-sensitive, so /shiki/ and /Footlin/ would be "not found".
+   Send them to the right game's pages instead. */
+(() => {
+  const games = {shiki: 'Shiki', footlin: 'footlin', flipadoodle: ''};
+  const parts = location.pathname.split('/');
+  const want = games[(parts[1] || '').toLowerCase()];
+  if (want === undefined || parts[1] === want) return;
+  parts[1] = want;
+  const path = parts.join('/').replace(/\/{2,}/g, '/');
+  location.replace(path + location.search + location.hash);
+})();
+</script>
+</body>
+</html>

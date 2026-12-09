@@ -1,0 +1,258 @@
+/* Flipadoodle website.
+   The whole site is one sheet of spiral-notebook paper, drawn with the game's own
+   pens: graphite pencil, blue ink, red pen and a yellow highlighter. */
+
+@font-face{font-family:"Permanent Marker";src:url(fonts/permanent-marker.woff) format("woff");font-display:swap}
+@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand.woff) format("woff");font-display:swap}
+
+:root{
+  --paper:#fbfcf9;
+  --rule:#c3d6ee;      /* ruled lines */
+  --margin:#e39a9c;    /* the red margin line */
+  --graphite:#2a2e35;  /* text, outlines */
+  --pencil:#5f646d;    /* secondary text */
+  --ink:#2148b5;       /* links, the player */
+  --red:#bf3328;       /* red pen */
+  --hi:#fde24a;        /* highlighter */
+  --note:#fff1a1;      /* sticky notes */
+  --desk:#dde2ea;      /* behind the sheet */
+  --tape:rgba(253,226,74,.55);
+  --line:32px;
+  --mx:76px;           /* where the margin line sits */
+  --display:"Permanent Marker","Marker Felt","Comic Sans MS",cursive;
+  --hand:"Patrick Hand","Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+  --text:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --wobble:255px 14px 225px 14px/14px 225px 14px 255px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--graphite);font:400 18px/1.65 var(--text);-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--paper);padding:8px 14px;border:2px solid var(--graphite);font-family:var(--hand);font-size:1.2rem}
+.skip:focus{left:12px}
+
+/* ---------- The sheet ---------- */
+.sheet{
+  position:relative;max-width:1240px;margin:28px auto 36px;
+  padding:0 clamp(20px,4vw,56px) 0 calc(var(--mx) + clamp(24px,3vw,44px));
+  background-color:var(--paper);
+  background-image:linear-gradient(to bottom,transparent calc(var(--line) - 1px),rgba(195,214,238,.62) calc(var(--line) - 1px));
+  background-size:100% var(--line);
+  background-position:0 8px;
+  border-radius:3px;
+  box-shadow:0 1px 2px rgba(42,46,53,.08),0 24px 48px -24px rgba(42,46,53,.35);
+}
+/* the double red margin line */
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:var(--mx);width:5px;border-left:1.5px solid var(--margin);border-right:1.5px solid var(--margin);pointer-events:none}
+/* spiral punch holes down the left edge */
+.sheet::after{content:"";position:absolute;top:22px;bottom:22px;left:22px;width:22px;pointer-events:none;
+  background-image:radial-gradient(circle at 11px 11px,var(--desk) 0 9px,rgba(42,46,53,.18) 9.5px,transparent 11px);
+  background-size:22px 56px;background-repeat:repeat-y}
+@media (max-width:760px){
+  :root{--mx:14px}
+  .sheet{margin:0;border-radius:0;padding-left:calc(var(--mx) + 22px);padding-right:20px}
+  .sheet::after{display:none}
+}
+
+/* ---------- Top bar ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:22px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--graphite)}
+.brand img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 2px var(--graphite)}
+.wordmark{font:400 1.55rem/1 var(--display);transform:rotate(-3deg);display:inline-flex}
+.wordmark span:first-child,.logo span:first-child{color:var(--ink)}
+.wordmark span:last-child,.logo span:last-child{color:var(--red)}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 4px;font-family:var(--hand);font-size:1.3rem}
+.top nav a{color:var(--graphite);text-decoration:none;padding:4px 10px;border-radius:var(--wobble)}
+.top nav a:hover{background:rgba(253,226,74,.45);color:var(--graphite)}
+.top nav a[aria-current=page]{background:linear-gradient(177deg,transparent 18%,var(--hi) 18%,var(--hi) 84%,transparent 84%)}
+
+/* ---------- Buttons, the game's own ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:50px;padding:.15em 1.1em;
+  font:400 1.45rem/1.1 var(--hand);color:var(--graphite);text-decoration:none;
+  border:2.5px solid var(--graphite);border-radius:var(--wobble);background:transparent;box-shadow:3px 4px 0 rgba(42,46,53,.16)}
+.btn:hover{color:var(--graphite);background:rgba(253,226,74,.35)}
+.btn:active{transform:translate(1px,2px);box-shadow:1px 1px 0 rgba(42,46,53,.16)}
+.btn.primary{background:linear-gradient(177deg,transparent 12%,var(--hi) 12%,var(--hi) 88%,transparent 88%)}
+.btn.primary:hover{background:linear-gradient(177deg,transparent 8%,var(--hi) 8%,var(--hi) 92%,transparent 92%)}
+.btn.sm{min-height:42px;font-size:1.2rem;padding:.1em .9em}
+.btn svg{width:.95em;height:.95em;flex:none}
+
+/* ---------- Type ---------- */
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.1;letter-spacing:.005em;margin:0}
+h2{font-size:clamp(2rem,4.2vw,2.9rem);margin-bottom:.35em}
+h3{font:400 1.6rem/1.2 var(--hand);margin:0 0 .2em}
+.hand{font-family:var(--hand)}
+.lede{font:400 clamp(1.45rem,2.4vw,1.8rem)/1.3 var(--hand);margin:0 0 .5em;max-width:24em}
+p{margin:0 0 1em;max-width:40em}
+.small{font-size:.95rem;color:var(--pencil)}
+
+/* ---------- Home: hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"logo logo" "copy art";gap:0 clamp(28px,4vw,64px);align-items:center;padding:clamp(24px,4vw,48px) 0 clamp(24px,3vw,40px)}
+.hero .logo{grid-area:logo}
+.hero .copy{grid-area:copy}
+.hero .art{grid-area:art}
+.logo{font-size:clamp(3.4rem,8.4vw,6.4rem);transform:rotate(-3deg);transform-origin:left bottom;display:flex;margin:0 0 .3em;line-height:1}
+.hero .lede{margin-bottom:.6em}
+.hero p.body{color:var(--graphite);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:22px 0 0}
+.cta .small{font-family:var(--hand);font-size:1.15rem;margin:0}
+
+.phone-wrap{position:relative;padding:18px 8px 26px}
+.phone{position:relative;transform:rotate(2.2deg);background:#22252b;padding:2.4%;border-radius:7.5%/14%;
+  box-shadow:0 2px 0 #0f1114 inset,0 22px 40px -18px rgba(42,46,53,.55),0 4px 10px rgba(42,46,53,.18)}
+.phone .screen{aspect-ratio:16/9;overflow:hidden;border-radius:5%/9%;background:var(--paper)}
+.phone video,.phone .screen img{width:100%;height:100%;object-fit:cover}
+/* masking tape over two corners */
+.phone-wrap::before,.phone-wrap::after{content:"";position:absolute;z-index:2;width:120px;height:32px;background:var(--tape);
+  box-shadow:0 1px 2px rgba(42,46,53,.12);clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 48%)}
+.phone-wrap::before{top:6px;left:-14px;transform:rotate(-24deg)}
+.phone-wrap::after{bottom:10px;right:-12px;transform:rotate(-20deg)}
+
+/* sticky note */
+.sticky{position:relative;background:var(--note);padding:16px 20px 16px;max-width:330px;transform:rotate(-1.6deg);
+  box-shadow:0 12px 18px -14px rgba(42,46,53,.55),0 1px 1px rgba(42,46,53,.12);font-family:var(--hand);font-size:1.2rem;line-height:1.3}
+.sticky b{display:block;font:400 1.5rem/1.15 var(--display);margin-bottom:4px}
+.sticky p{margin:0 0 6px}
+.sticky a{font-size:1.2rem}
+.hero .sticky{margin-top:30px}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(28px,4vw,52px) 0}
+.intro{max-width:44em;margin-bottom:28px}
+.intro p{font-size:1.05rem}
+
+/* snapshots from a fight */
+.snaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,40px);margin:12px 0 0;padding:0;list-style:none}
+.snap{margin:0;background:#fff;padding:10px 10px 16px;transform:rotate(var(--r,0deg));
+  box-shadow:0 1px 2px rgba(42,46,53,.14),0 14px 26px -16px rgba(42,46,53,.45);position:relative}
+.snap::before{content:"";position:absolute;top:-12px;left:50%;width:88px;height:24px;transform:translateX(-50%) rotate(var(--t,-3deg));background:var(--tape)}
+.snap img{width:100%;aspect-ratio:16/10;object-fit:cover;border:1.5px solid rgba(42,46,53,.2)}
+.snap figcaption{padding:12px 4px 0;font:400 1.25rem/1.3 var(--hand)}
+.snap figcaption b{display:block;font:400 1.35rem/1.2 var(--display);margin-bottom:4px}
+
+/* weapons: a sheet of stickers */
+.weapons{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(28px,4vw,56px);align-items:start}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:18px 12px;margin:0;padding:0;list-style:none}
+.stickers li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:132px;text-align:center}
+.stickers img{max-height:92px;width:auto;max-width:100%;transform:rotate(var(--r,0deg));filter:drop-shadow(0 3px 3px rgba(42,46,53,.22))}
+.stickers span{font:400 1.15rem/1.15 var(--hand);color:var(--pencil)}
+.stickers .more{justify-content:center;font:400 1.35rem/1.2 var(--hand);color:var(--red);transform:rotate(-4deg)}
+
+/* worlds */
+.worlds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px;margin:8px 0 0;padding:0;list-style:none}
+.world{margin:0}
+.world img{width:100%;aspect-ratio:16/10;object-fit:cover;border:2.5px solid var(--graphite);border-radius:14px 6px 16px 5px/6px 16px 5px 14px;background:#fff}
+.world h3{font:400 1.22rem/1.2 var(--display);margin:10px 0 0}
+.world p{margin:0;font:400 1.15rem/1.3 var(--hand);color:var(--pencil)}
+.pill{display:inline-block;font:400 .95rem/1 var(--hand);padding:3px 8px 2px;margin-left:6px;border:1.5px solid var(--red);border-radius:10px;color:var(--red);vertical-align:3px}
+
+/* Christmas event */
+.event{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px clamp(24px,3vw,44px);align-items:center;margin:0 0 44px;
+  background:#fff;padding:14px;border:2.5px solid var(--graphite);border-radius:14px 6px 16px 5px/6px 16px 5px 14px;box-shadow:4px 5px 0 rgba(42,46,53,.12)}
+.event img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.event .copy{padding:6px 10px 6px 0}
+.event h3{font:400 clamp(1.6rem,2.6vw,2.1rem)/1.1 var(--display);margin:0 0 6px}
+.event .when{font:400 1.3rem/1.3 var(--hand);color:var(--red);margin:0 0 10px}
+.event p{font-size:1rem}
+
+/* a to-do list */
+.todo{list-style:none;margin:10px 0 0;padding:0;max-width:40em}
+.todo li{position:relative;padding:0 0 0 46px;min-height:var(--line);font:400 1.4rem/var(--line) var(--hand)}
+.todo li::before{content:"";position:absolute;left:4px;top:7px;width:20px;height:20px;border:2px solid var(--graphite);border-radius:3px 5px 2px 4px;transform:rotate(-3deg)}
+.todo li.done::after{content:"";position:absolute;left:6px;top:-2px;width:28px;height:26px;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 26'%3E%3Cpath d='M3 14c3 2 5 5 7 9C13 15 18 7 26 2' fill='none' stroke='%23bf3328' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* other games: index cards */
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,3vw,40px);margin:12px 0 0;padding:0;list-style:none}
+.game{position:relative;padding:16px 22px 22px;
+  background-color:#fff;
+  background-image:linear-gradient(to bottom,transparent 98px,var(--margin) 98px,var(--margin) 100px,transparent 100px),
+                   repeating-linear-gradient(to bottom,transparent 0 31px,rgba(195,214,238,.75) 31px 32px);
+  background-position:0 0,0 96px;background-size:100% 100%,100% calc(100% - 96px);background-repeat:no-repeat,no-repeat;
+  box-shadow:0 1px 2px rgba(42,46,53,.14),0 16px 28px -18px rgba(42,46,53,.5);transform:rotate(var(--r,0deg))}
+.game .head{display:flex;align-items:center;gap:16px;height:72px}
+.game img{width:72px;height:72px;border-radius:17px;box-shadow:0 0 0 2px rgba(42,46,53,.12);flex:none}
+.game h3{font:400 1.45rem/1.15 var(--display);margin:0}
+.game p{font-size:1rem;line-height:32px;margin:40px 0 18px;max-width:none}
+.game .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.game .links a:not(.btn){font:400 1.25rem/1 var(--hand)}
+
+/* help */
+.help{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
+.help .btns{display:flex;flex-wrap:wrap;gap:12px}
+.email{font-family:var(--hand);font-size:1.35rem}
+
+/* ---------- Footer ---------- */
+.foot{border-top:2px dashed rgba(42,46,53,.22);padding:26px 0 34px;margin-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;align-items:baseline}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 20px;font:400 1.25rem/1.4 var(--hand)}
+.foot nav a{color:var(--graphite)}
+.foot p{margin:0;font-size:.95rem;color:var(--pencil)}
+.foot .more-games{flex-basis:100%;font-size:.95rem;color:var(--pencil)}
+
+/* ---------- Text pages: help, privacy, terms ---------- */
+.doc{max-width:46rem;padding:clamp(28px,5vw,56px) 0 24px}
+.doc h1{font-size:clamp(2.6rem,6vw,3.8rem);transform:rotate(-2deg);transform-origin:left bottom;margin:0 0 .25em}
+.doc .updated{font:400 1.25rem/1.3 var(--hand);color:var(--pencil);margin:0 0 28px}
+.doc h2{font:400 1.75rem/1.2 var(--hand);margin:1.6em 0 .3em;padding-bottom:2px;
+  background:linear-gradient(177deg,transparent 58%,rgba(253,226,74,.75) 58%,rgba(253,226,74,.75) 90%,transparent 90%) no-repeat 0 0/var(--hl,100%) 100%;display:inline-block}
+.doc ul{padding-left:1.25em;margin:0 0 1em}
+.doc li{margin:0 0 .55em}
+.doc li::marker{color:var(--red)}
+.doc .short{margin:8px 0 36px;max-width:36rem;transform:rotate(-1deg)}
+.doc .short h2{font:400 1.5rem/1.2 var(--display);background:none;margin:0 0 8px;display:block}
+.doc .short ul{font:400 1.25rem/1.35 var(--hand);margin:0}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:6px 0 10px}
+
+/* questions and answers */
+.faq details{border-bottom:2px dashed rgba(42,46,53,.18);padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;font:400 1.45rem/1.3 var(--hand);padding:10px 36px 10px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:4px;font:400 1.9rem/1 var(--display);color:var(--red)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 14px}
+
+/* 404 */
+.lost{padding:clamp(40px,8vw,96px) 0 40px;max-width:40rem}
+.lost h1{font-size:clamp(2.6rem,7vw,4.4rem);transform:rotate(-3deg);transform-origin:left bottom;margin-bottom:.35em}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"logo" "art" "copy"}
+  .hero .art{max-width:640px;margin:0 0 22px}
+  .weapons{grid-template-columns:1fr}
+  .worlds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .event{grid-template-columns:1fr}
+  .event .copy{padding:0 6px 6px}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .snaps{grid-template-columns:1fr;max-width:440px}
+  .games{grid-template-columns:1fr}
+  .help{grid-template-columns:1fr}
+  .top nav{font-size:1.2rem}
+  .top nav a{padding:4px 8px}
+  .phone-wrap::before{left:-8px;width:90px}
+  .phone-wrap::after{right:-6px;width:90px}
+}
+@media (max-width:520px){
+  .stickers{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+  .stickers li{min-height:96px}
+  .stickers img{max-height:58px}
+  .stickers span{font-size:1rem}
+  .worlds{gap:22px 14px}
+  .world h3{font-size:1rem}
+  .world p{font-size:1rem}
+  .game{padding:16px 16px 20px}
+  .game h3{font-size:1.25rem}
+}
+@media (max-width:340px){.worlds{grid-template-columns:1fr}}
+@media print{
+  html,body{background:#fff}
+  .sheet{box-shadow:none;background:none;margin:0;padding:0}
+  .sheet::before,.sheet::after,.top nav,.skip{display:none}
+}

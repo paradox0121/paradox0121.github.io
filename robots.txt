@@ -9,3 +9,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://paradox0121.github.io/sitemap.xml
